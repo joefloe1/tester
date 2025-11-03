@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragrance Fusion | Premium Perfumes & Scents</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --black: #121212;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --medium-gray: #E0E0E0;
+            --dark-gray: #757575;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            color: var(--gold);
+            font-size: 1.8rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            color: var(--black);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header-actions button:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            background-color: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .cart-btn {
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1547887537-6158d64c35b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: var(--dark-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Category Circles */
+        .categories {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--black);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold);
+            margin: 10px auto 0;
+        }
+
+        .category-circles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .category-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .category-circle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .category-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .category-circle span {
+            position: relative;
+            z-index: 2;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .category-circle i {
+            position: relative;
+            z-index: 2;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        /* Best Sellers */
+        .best-sellers {
+            padding: 60px 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            height: 200px;
+            background-color: var(--medium-gray);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--dark-gold);
+        }
+
+        /* Category Carousels */
+        .category-carousels {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+        }
+
+        .carousel-container {
+            margin-bottom: 50px;
+        }
+
+        .carousel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .carousel-title {
+            font-size: 1.5rem;
+            color: var(--black);
+        }
+
+        .view-all {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .carousel-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .carousel-nav button {
+            background-color: var(--white);
+            color: var(--black);
+            border: 1px solid var(--medium-gray);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-nav button:hover {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 10px 0;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
+        }
+
+        .carousel-item {
+            min-width: 200px;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .carousel-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .carousel-img {
+            height: 150px;
+            background-color: var(--medium-gray);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-info {
+            padding: 10px;
+        }
+
+        .carousel-name {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .carousel-price {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Special Offers */
+        .special-offers {
+            padding: 60px 0;
+        }
+
+        .offer-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .offer-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .offer-card p {
+            margin-bottom: 15px;
+        }
+
+        .offer-card .btn {
+            align-self: flex-start;
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        .offer-card .btn:hover {
+            background-color: var(--light-gray);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 15px;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            color: var(--dark-gray);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Order Tracking */
+        .order-tracking {
+            padding: 60px 0;
+        }
+
+        .tracking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .tracking-input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid var(--medium-gray);
+            background-color: var(--white);
+            color: var(--black);
+            font-size: 1rem;
+        }
+
+        .tracking-btn {
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tracking-btn:hover {
+            background-color: var(--dark-gold);
+        }
+
+        .tracking-result {
+            max-width: 600px;
+            margin: 20px auto 0;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            box-shadow: var(--shadow);
+        }
+
+        .tracking-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .tracking-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--medium-gray);
+            z-index: 1;
+        }
+
+        .tracking-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+        }
+
+        .step-icon.active {
+            background-color: var(--gold);
+        }
+
+        .step-text {
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--dark-gray);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background-color: var(--white);
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            color: var(--black);
+            font-size: 1.5rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--black);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            background-color: var(--medium-gray);
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-btn {
+            background-color: var(--light-gray);
+            color: var(--black);
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--dark-gold);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .category-circle {
+                width: 120px;
+                height: 120px;
+            }
+
+            .tracking-form, .newsletter-form {
+                flex-direction: column;
+            }
+
+            .cart-modal {
+                max-width: 100%;
+            }
+
+            .offer-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        button:focus, a:focus {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <h1>Fragrance Fusion</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#best-sellers">Best Sellers</a></li>
+                    <li><a href="#tracking">Track Order</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button aria-label="User Account">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="cart-btn" aria-label="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Circles -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Shop By Category</h2>
+            <div class="category-circles">
+                <div class="category-circle" style="background-image: url('https://images.unsplash.com/photo-1595425970377-6d3e8d499a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <i class="fas fa-mars"></i>
+                    <span>Male</span>
+                </div>
+                <div class="category-circle" style="background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <i class="fas fa-venus"></i>
+                    <span>Female</span>
+                </div>
+                <div class="category-circle" style="background-image: url('https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <i class="fas fa-venus-mars"></i>
+                    <span>Unisex</span>
+                </div>
+                <div class="category-circle" style="background-image: url('https://images.unsplash.com/photo-1615634376653-57222ac1a537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <i class="fas fa-fire"></i>
+                    <span>Bakhoor</span>
+                </div>
+                <div class="category-circle" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <i class="fas fa-tag"></i>
+                    <span>Deals</span>
+                </div>
+                <div class="category-circle" style="background-image: url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');">
+                    <i class="fas fa-fire-alt"></i>
+                    <span>Clearance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="best-sellers" id="best-sellers">
+        <div class="container">
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">Midnight Oud</h3>
+                        <div class="product-price">R 899.99</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1595425970377-6d3e8d499a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">Ocean Breeze</h3>
+                        <div class="product-price">R 749.99</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">Desert Rose</h3>
+                        <div class="product-price">R 649.99</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1615634376653-57222ac1a537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">Royal Amber</h3>
+                        <div class="product-price">R 999.99</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="special-offers">
+        <div class="container">
+            <h2 class="section-title">Special Offers</h2>
+            <div class="offer-cards">
+                <div class="offer-card">
+                    <h3>Buy 2 Get 1 Free</h3>
+                    <p>On all unisex fragrances. Limited time offer.</p>
+                    <a href="#" class="btn">Shop Now</a>
+                </div>
+                <div class="offer-card">
+                    <h3>Free Shipping</h3>
+                    <p>On orders over R500 anywhere in South Africa.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                <div class="offer-card">
+                    <h3>New Customer Discount</h3>
+                    <p>Get 15% off your first order with code WELCOME15.</p>
+                    <a href="#" class="btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Carousels -->
+    <section class="category-carousels">
+        <div class="container">
+            <!-- Male Carousel -->
+            <div class="carousel-container">
+                <div class="carousel-header">
+                    <h3 class="carousel-title">Male Fragrances</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="carousel" id="male-carousel">
+                    <!-- Carousel items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Female Carousel -->
+            <div class="carousel-container">
+                <div class="carousel-header">
+                    <h3 class="carousel-title">Female Fragrances</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="carousel" id="female-carousel">
+                    <!-- Carousel items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Unisex Carousel -->
+            <div class="carousel-container">
+                <div class="carousel-header">
+                    <h3 class="carousel-title">Unisex Fragrances</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="carousel" id="unisex-carousel">
+                    <!-- Carousel items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Stay updated with our latest fragrances, exclusive offers, and seasonal promotions.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Order Tracking -->
+    <section class="order-tracking" id="tracking">
+        <div class="container">
+            <h2 class="section-title">Track Your Order</h2>
+            <p class="text-center">Enter your order number to track your delivery in South Africa</p>
+            <form class="tracking-form">
+                <input type="text" class="tracking-input" placeholder="Enter your order number" required>
+                <button type="submit" class="tracking-btn">Track</button>
+            </form>
+            <div class="tracking-result">
+                <h3>Order #12345</h3>
+                <p>Estimated Delivery: 15 October 2023</p>
+                <div class="tracking-steps">
+                    <div class="tracking-step">
+                        <div class="step-icon active">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="step-text">Order Placed</div>
+                    </div>
+                    <div class="tracking-step">
+                        <div class="step-icon active">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="step-text">Processing</div>
+                    </div>
+                    <div class="tracking-step">
+                        <div class="step-icon active">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="step-text">Shipped</div>
+                    </div>
+                    <div class="tracking-step">
+                        <div class="step-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="step-text">In Transit</div>
+                    </div>
+                    <div class="tracking-step">
+                        <div class="step-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="step-text">Delivered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Fragrance Fusion</h3>
+                    <p>Your destination for premium fragrances that tell your unique story.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#best-sellers">Best Sellers</a></li>
+                        <li><a href="#tracking">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fragrance St, Johannesburg, SA</li>
+                        <li><i class="fas fa-phone"></i> +27 11 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@fragrancefusion.co.za</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Fragrance Fusion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal">
+        <div class="cart-header">
+            <h2 class="cart-title">Your Cart</h2>
+            <button class="close-cart" aria-label="Close cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be populated by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span>R 0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <script>
+        // Sample product data
+        const products = {
+            male: [
+                { id: 1, name: "Midnight Oud", price: 899.99, image: "https://images.unsplash.com/photo-1595425970377-6d3e8d499a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 2, name: "Sandalwood Essence", price: 799.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 3, name: "Leather & Tobacco", price: 849.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 4, name: "Ocean Breeze", price: 749.99, image: "https://images.unsplash.com/photo-1595425970377-6d3e8d499a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 5, name: "Cedarwood", price: 699.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 6, name: "Spice Route", price: 899.99, image: "https://images.unsplash.com/photo-1595425970377-6d3e8d499a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 7, name: "Black Pepper", price: 799.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 8, name: "Musk", price: 649.99, image: "https://images.unsplash.com/photo-1595425970377-6d3e8d499a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 9, name: "Bergamot", price: 749.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 10, name: "Vetiver", price: 899.99, image: "https://images.unsplash.com/photo-1595425970377-6d3e8d499a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+            ],
+            female: [
+                { id: 11, name: "Rose Petals", price: 799.99, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 12, name: "Jasmine Dream", price: 849.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 13, name: "Vanilla Orchid", price: 749.99, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 14, name: "Lavender Fields", price: 699.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 15, name: "Peony Blush", price: 799.99, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 16, name: "Citrus Bloom", price: 749.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 17, name: "Sandalwood Rose", price: 899.99, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 18, name: "White Musk", price: 699.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 19, name: "Gardenia", price: 799.99, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 20, name: "Freesia", price: 749.99, image: "https://images.unsplash.com/photo-1617779838610-84a6c959a734?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+            ],
+            unisex: [
+                { id: 21, name: "Desert Rose", price: 649.99, image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 22, name: "Royal Amber", price: 999.99, image: "https://images.unsplash.com/photo-1615634376653-57222ac1a537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 23, name: "Sea Salt & Sage", price: 749.99, image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 24, name: "Fig Tree", price: 799.99, image: "https://images.unsplash.com/photo-1615634376653-57222ac1a537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 25, name: "Teakwood", price: 849.99, image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 26, name: "Green Tea", price: 699.99, image: "https://images.unsplash.com/photo-1615634376653-57222ac1a537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 27, name: "Bamboo", price: 799.99, image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 28, name: "Coconut Water", price: 749.99, image: "https://images.unsplash.com/photo-1615634376653-57222ac1a537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 29, name: "White Tea", price: 699.99, image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 30, name: "Ginger Lily", price: 849.99, image: "https://images.unsplash.com/photo-1615634376653-57222ac1a537?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+            ]
+        };
+
+        // Cart functionality
+        let cart = [];
+        const cartBtn = document.querySelector('.cart-btn');
+        const cartModal = document.querySelector('.cart-modal');
+        const closeCart = document.querySelector('.close-cart');
+        const overlay = document.querySelector('.overlay');
+        const cartItems = document.querySelector('.cart-items');
+        const cartCount = document.querySelector('.cart-count');
+        const cartTotal = document.querySelector('.cart-total span:last-child');
+        const addToCartBtns = document.querySelectorAll('.add-to-cart');
+
+        // Open cart modal
+        cartBtn.addEventListener('click', () => {
+            cartModal.classList.add('open');
+            overlay.classList.add('active');
+        });
+
+        // Close cart modal
+        closeCart.addEventListener('click', () => {
+            cartModal.classList.remove('open');
+            overlay.classList.remove('active');
+        });
+
+        // Close cart when clicking overlay
+        overlay.addEventListener('click', () => {
+            cartModal.classList.remove('open');
+            overlay.classList.remove('active');
+        });
+
+        // Add to cart functionality
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const productCard = e.target.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                const productPrice = parseFloat(productCard.querySelector('.product-price').textContent.replace('R ', ''));
+                
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.name === productName);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        name: productName,
+                        price: productPrice,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                
+                // Show confirmation
+                alert(`${productName} added to cart!`);
+            });
+        });
+
+        // Update cart display
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty</p>';
+                cartTotal.textContent = 'R 0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-img" style="background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-name">${item.name}</h4>
+                        <div class="cart-item-price">R ${item.price.toFixed(2)}</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn minus">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+                
+                // Add event listeners for quantity buttons
+                const minusBtn = cartItem.querySelector('.minus');
+                const plusBtn = cartItem.querySelector('.plus');
+                
+                minusBtn.addEventListener('click', () => {
+                    if (item.quantity > 1) {
+                        item.quantity -= 1;
+                    } else {
+                        cart = cart.filter(cartItem => cartItem.name !== item.name);
+                    }
+                    updateCart();
+                });
+                
+                plusBtn.addEventListener('click', () => {
+                    item.quantity += 1;
+                    updateCart();
+                });
+            });
+            
+            // Update total
+            cartTotal.textContent = `R ${total.toFixed(2)}`;
+        }
+
+        // Populate carousels
+        function populateCarousels() {
+            for (const category in products) {
+                const carousel = document.getElementById(`${category}-carousel`);
+                
+                products[category].forEach(product => {
+                    const carouselItem = document.createElement('div');
+                    carouselItem.className = 'carousel-item';
+                    carouselItem.innerHTML = `
+                        <div class="carousel-img" style="background-image: url('${product.image}');"></div>
+                        <div class="carousel-info">
+                            <h4 class="carousel-name">${product.name}</h4>
+                            <div class="carousel-price">R ${product.price.toFixed(2)}</div>
+                        </div>
+                    `;
+                    
+                    carousel.appendChild(carouselItem);
+                });
+            }
+        }
+
+        // Order tracking
+        const trackingForm = document.querySelector('.tracking-form');
+        const trackingResult = document.querySelector('.tracking-result');
+        
+        trackingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            trackingResult.style.display = 'block';
+        });
+
+        // Newsletter form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterForm.querySelector('.newsletter-input').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our latest updates soon.`);
+            newsletterForm.reset();
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            populateCarousels();
+            updateCart();
+        });
+    </script>
+</body>
+</html>
